@@ -1,0 +1,23 @@
+---
+interface Props {
+  title: string;
+  id?: string;
+  /** Heading element for the aside title. */
+  as?: 'h2' | 'h3';
+  class?: string;
+}
+const { title, id, as: Heading = 'h2', class: className } = Astro.props;
+const titleId = `${id ?? title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-title`;
+---
+
+<section class:list={['wrap', 'section', className]} id={id} aria-labelledby={titleId}>
+  <div class="grid section__rule">
+    <div class="split__aside">
+      <Heading class="section__title" id={titleId}>{title}</Heading>
+      <slot name="aside" />
+    </div>
+    <div class="split__body">
+      <slot />
+    </div>
+  </div>
+</section>

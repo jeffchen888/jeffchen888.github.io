@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+import { isExternal } from '../lib/site';
+
+interface Props {
+  href: string;
+  class?: string;
+}
+const { href, class: className = 'action' } = Astro.props;
+const external = isExternal(href);
+---
+
+<a class={className} href={href}><slot /><Icon name={external ? 'up-right' : 'right'} /></a>

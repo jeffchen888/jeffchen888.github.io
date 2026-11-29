@@ -1,0 +1,20 @@
+---
+import ProfileLinks from './ProfileLinks.astro';
+import { buildMonth, getProfile } from '../lib/site';
+
+const p = await getProfile();
+---
+
+<footer class="wrap">
+  <div class="grid footer">
+    <div class="footer__id">
+      <p class="footer__name">{p.name}</p>
+      <p class="footer__role">{p.role}, {p.affiliation}</p>
+    </div>
+    <ProfileLinks short class="footer__links" />
+    <p class="footer__meta mono">
+      <span>{p.location}</span>
+      <span>Last updated {buildMonth()}</span>
+    </p>
+  </div>
+</footer>

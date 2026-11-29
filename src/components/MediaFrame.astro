@@ -1,0 +1,88 @@
+---
+import { getImage, Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { Media } from '../lib/site';
+
+interface Props {
+  media: Media;
+  /** `sizes` for responsive images. */
+  sizes: string;
+  widths?: number[];
+  class?: string;
+  eager?: boolean;
+  /** Link the image to its full-resolution version (for dense figures). */
+  zoom?: boolean;
+}
+
+const { media, sizes, widths = [480, 800, 1200, 1640], class: className, eager = false, zoom = false } = Astro.props;
+const ratio = (r: string) => r.replace('/', ' / ');
+const style = [
+  `--ratio: ${ratio(media.ratio)}`,
+  media.ratioCompact && `--ratio-compact: ${ratio(media.ratioCompact)}`,
+  `--fit: ${media.fit}`,
+]
+  .filter(Boolean)
+  .join('; ');
+const full = zoom && media.kind === 'image' ? await getImage({ src: media.src, format: 'webp', width: media.src.width }) : undefined;
+const isVideo = media.kind === 'video';
+---
+
+<figure class:list={['media', media.mat && 'media--mat', className]} style={style} data-media-video={isVideo ? '' : undefined}>
+  <div class="media__frame">
+    {
+      media.kind === 'image' ? (
+        <Fragment>
+        {full && <a class="media__zoom" href={full.src}><span class="sr-only">Open full-size figure</span></a>}
+        <Picture
+          src={media.src}
+          alt={media.alt}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={widths.filter((w) => w <= media.src.width)}
+          sizes={sizes}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+        </Fragment>
+      ) : (
+        <video
+          muted
+          loop
+          playsinline
+          controls
+          preload="none"
+          poster={media.poster}
+          width={media.width}
+          height={media.height}
+          aria-label={media.alt}
+        >
+          <source src={media.src} type="video/mp4" />
+        </video>
+      )
+    }
+  </div>
+  {
+    (media.caption || isVideo) && (
+      <figcaption class="media__caption">
+        {media.caption && (
+          <span class="media__caption-text">
+            {media.caption.label && <span class="media__label mono">{media.caption.label}</span>}
+            {media.caption.text}
+          </span>
+        )}
+        {isVideo && (
+          <button class="media__toggle" type="button" data-video-toggle data-state="paused">
+            <span data-when="playing">
+              <Icon name="pause" />
+              Pause<span class="sr-only"> video</span>
+            </span>
+            <span data-when="paused">
+              <Icon name="play" />
+              Play<span class="sr-only"> video</span>
+            </span>
+          </button>
+        )}
+      </figcaption>
+    )
+  }
+</figure>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ActionLink from '../components/ActionLink.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import SplitSection from '../components/SplitSection.astro';
+import { getProfile, getPublications } from '../lib/site';
+
+const p = await getProfile();
+const pubs = await getPublications();
+const years = [...new Set(pubs.map((pub) => pub.data.year))];
+---
+
+<BaseLayout
+  title="Publications"
+  description={`Papers and preprints by ${p.name} on robot navigation, multi-robot systems, and safe control.`}
+>
+  <header class="wrap page-head">
+    <h1 class="page-head__title">Publications</h1>
+    <p class="page-head__dek">
+      Papers and preprints on robot navigation, multi-robot systems, and safe control.
+    </p>
+    <ul class="actions">
+      <li><ActionLink href={p.scholar}>Google Scholar</ActionLink></li>
+    </ul>
+  </header>
+
+  {
+    years.map((year) => (
+      <SplitSection title={String(year)} id={`y${year}`} class="pub-year">
+        <ol class="pubs">
+          {pubs
+            .filter((pub) => pub.data.year === year)
+            .map((pub) => (
+              <PublicationItem pub={pub} me={p.name} variant="full" />
+            ))}
+        </ol>
+      </SplitSection>
+    ))
+  }
+</BaseLayout>

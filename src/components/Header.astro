@@ -1,0 +1,20 @@
+---
+import { getProfile } from '../lib/site';
+
+const p = await getProfile();
+const path = Astro.url.pathname;
+const items = [
+  { label: 'Research', href: '/#research', current: path.startsWith('/research/') },
+  { label: 'Publications', href: '/publications/', current: path === '/publications/' },
+  { label: 'CV', href: p.cv, current: false },
+];
+---
+
+<header class="wrap masthead">
+  <a class="wordmark" href="/">{p.name}</a>
+  <nav class="nav" aria-label="Primary">
+    <ul>
+      {items.map((i) => <li><a href={i.href} aria-current={i.current ? 'page' : undefined}>{i.label}</a></li>)}
+    </ul>
+  </nav>
+</header>

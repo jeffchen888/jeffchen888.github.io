@@ -1,0 +1,23 @@
+---
+interface Props {
+  name: 'right' | 'up-right' | 'plus' | 'play' | 'pause';
+}
+const { name } = Astro.props;
+---
+
+<svg
+  class:list={['icon', `icon--${name}`]}
+  viewBox="0 0 16 16"
+  aria-hidden="true"
+  focusable="false"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="square"
+>
+  {name === 'right' && <path d="M2.5 8h10.5M9.25 4.25 13 8l-3.75 3.75" />}
+  {name === 'up-right' && <path d="M4.5 11.5l6.75-6.75M5.75 4.25h5.5v5.5" />}
+  {name === 'plus' && <path d="M8 3v10M3 8h10" />}
+  {name === 'play' && <path d="M4.5 2.75v10.5L13 8z" fill="currentColor" stroke="none" />}
+  {name === 'pause' && <path d="M4 3h2.75v10H4zM9.25 3H12v10H9.25z" fill="currentColor" stroke="none" />}
+</svg>

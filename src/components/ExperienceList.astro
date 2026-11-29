@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content';
+
+interface Props {
+  kind: 'research' | 'education';
+}
+const { kind } = Astro.props;
+const items = (await getCollection('experience', (e) => e.data.kind === kind)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<ul class="xp">
+  {
+    items.map(({ data }) => (
+      <li>
+        <p class="xp__org">{data.org}</p>
+        <p class="xp__role">{data.role}</p>
+        <p class="xp__dates mono">{data.dates}</p>
+      </li>
+    ))
+  }
+</ul>

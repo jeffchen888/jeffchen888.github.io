@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ActionLink from '../components/ActionLink.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import SplitSection from '../components/SplitSection.astro';
+import { getProfile } from '../lib/site';
+
+const p = await getProfile();
+---
+
+<BaseLayout title="CV" description={`Curriculum vitae of ${p.name}, ${p.role} at the ${p.affiliation}.`}>
+  <header class="wrap page-head">
+    <h1 class="page-head__title">Curriculum Vitae</h1>
+    <p class="page-head__dek">{p.role} at the {p.affiliation}.</p>
+    <ul class="actions">
+      <li><ActionLink href={p.cv}>Download CV (PDF)</ActionLink></li>
+      <li><ActionLink href="/publications/">Publications</ActionLink></li>
+    </ul>
+  </header>
+
+  <SplitSection title="About" id="about">
+    <div class="prose">
+      {p.bio.map((para) => <p>{para}</p>)}
+    </div>
+  </SplitSection>
+
+  <SplitSection title="Research Experience" id="experience">
+    <ExperienceList kind="research" />
+  </SplitSection>
+
+  <SplitSection title="Education" id="education">
+    <ExperienceList kind="education" />
+  </SplitSection>
+</BaseLayout>

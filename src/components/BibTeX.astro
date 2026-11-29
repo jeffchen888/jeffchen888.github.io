@@ -1,0 +1,36 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  bibtex: string;
+  /** Collapsible disclosure for publication lists; open block on project pages. */
+  collapsible?: boolean;
+}
+const { bibtex, collapsible = true } = Astro.props;
+
+// One block per line so wrapped lines hang under the field value.
+const lines = bibtex.split('\n').map((text) => {
+  const field = text.match(/^\s*\w+\s*=\s*\{?/);
+  return { text, hang: field ? field[0].length : 2 };
+});
+---
+
+{
+  collapsible ? (
+    <details class="bib">
+      <summary>
+        BibTeX
+        <Icon name="plus" />
+      </summary>
+      <div class="bib__body">
+        <pre class="code"><code>{lines.map((l) => <span class="ln" style={`--hang: ${l.hang}ch`}>{l.text}</span>)}</code></pre>
+        <button class="copy" type="button" data-copy>Copy</button>
+      </div>
+    </details>
+  ) : (
+    <div class="bib__body">
+      <pre class="code"><code>{lines.map((l) => <span class="ln" style={`--hang: ${l.hang}ch`}>{l.text}</span>)}</code></pre>
+      <button class="copy" type="button" data-copy>Copy</button>
+    </div>
+  )
+}

@@ -1,0 +1,134 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ActionLink from '../../components/ActionLink.astro';
+import Authors from '../../components/Authors.astro';
+import BibTeX from '../../components/BibTeX.astro';
+import MediaFrame from '../../components/MediaFrame.astro';
+import SplitSection from '../../components/SplitSection.astro';
+import { getProfile, keepCompounds, publicationFor } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', (p) => !p.data.external && p.data.page);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const page = project.data.page!;
+const p = await getProfile();
+const pub = await publicationFor(project);
+const { Content } = await render(project);
+
+// "LIVEPOINT: Fully Decentralized, …" → name + subtitle
+const [, subtitle = ''] = pub.data.title.split(/:\s(.+)/);
+const pdf = pub.data.links.find((l) => l.label === 'PDF');
+const arxiv = pub.data.links.find((l) => l.label === 'arXiv');
+const status = pub.data.venue.startsWith('arXiv') ? `arXiv preprint, ${pub.data.year}` : `${pub.data.venue}, ${pub.data.year}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ScholarlyArticle',
+  headline: pub.data.title,
+  name: pub.data.title,
+  author: pub.data.authors.map((name) => ({ '@type': 'Person', name })),
+  datePublished: String(pub.data.year),
+  abstract: pub.data.abstract,
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  sameAs: arxiv?.url,
+};
+---
+
+<BaseLayout
+  title={project.data.title}
+  description={page.description}
+  image={page.ogImage}
+  imageAlt={`${project.data.title}: ${project.data.summary}`}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="wrap grid project-head">
+      <div class="project-head__main">
+        <p class="kicker mono">Research · {pub.data.badge}</p>
+        <h1 class="project-head__title">{project.data.title}</h1>
+        {subtitle && <p class="project-head__subtitle" set:html={keepCompounds(subtitle)} />}
+      </div>
+      <dl class="project-head__meta facts">
+        <div>
+          <dt class="mono">Authors</dt>
+          <dd><Authors authors={pub.data.authors} me={p.name} /></dd>
+        </div>
+        <div>
+          <dt class="mono">Affiliation</dt>
+          <dd>{page.affiliation}</dd>
+        </div>
+        <div>
+          <dt class="mono">Status</dt>
+          <dd>{status}</dd>
+        </div>
+        <div>
+          <dt class="mono">Links</dt>
+          <dd>
+            <ul class="actions">
+              {pdf && <li><ActionLink href={pdf.url}>Paper</ActionLink></li>}
+              {arxiv && <li><ActionLink href={arxiv.url}>arXiv</ActionLink></li>}
+              {page.links.map((l) => <li><ActionLink href={l.url}>{l.label}</ActionLink></li>)}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+    </header>
+
+    <section class="wrap grid experiments" aria-label="Experiments">
+      {
+        page.experiments.map((m) => (
+          <MediaFrame media={m} sizes="(min-width: 1288px) 604px, (min-width: 768px) 48vw, calc(100vw - 2 * var(--gutter))" />
+        ))
+      }
+    </section>
+
+    <SplitSection title="Overview" id="overview">
+      <p class="lead" set:html={keepCompounds(project.data.summary, { noWidow: true })} />
+      <div class="lead-body"><Content /></div>
+    </SplitSection>
+
+    {
+      page.results.length > 0 && (
+        <SplitSection title="Key Results" id="results">
+          <ul class="results">
+            {page.results.map((r) => (
+              <li>
+                <span class="results__value">{r.value}</span>
+                <span class="results__label">{r.label}</span>
+              </li>
+            ))}
+          </ul>
+        </SplitSection>
+      )
+    }
+
+    {
+      page.figures.length > 0 && (
+        <SplitSection title="Analysis" id="analysis">
+          <div class="figures">
+            {page.figures.map((m) => (
+              <MediaFrame media={m} zoom widths={[640, 960, 1280, 1471]} sizes="(min-width: 1288px) 920px, (min-width: 1024px) 72vw, (min-width: 768px) 62vw, calc(100vw - 2 * var(--gutter))" />
+            ))}
+          </div>
+        </SplitSection>
+      )
+    }
+
+    {
+      pub.data.abstract && (
+        <SplitSection title="Abstract" id="abstract">
+          <p class="abstract">{pub.data.abstract}</p>
+        </SplitSection>
+      )
+    }
+
+    <SplitSection title="Citation" id="citation">
+      <BibTeX bibtex={pub.data.bibtex} collapsible={false} />
+    </SplitSection>
+  </article>
+</BaseLayout>

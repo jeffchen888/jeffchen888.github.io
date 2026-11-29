@@ -14,6 +14,8 @@ const link = z.object({
 const mediaCommon = {
   /** Frame aspect ratio, e.g. "16/10". */
   ratio: z.string().regex(/^\d+\/\d+$/),
+  /** Optional frame ratio for phones, e.g. "1/1" for a square clip. */
+  ratioCompact: z.string().regex(/^\d+\/\d+$/).optional(),
   /** How the source fills the frame. */
   fit: z.enum(['contain', 'cover']).default('contain'),
   /** White-ground plots and renders sit on a plate (dimmed in dark mode). */
@@ -78,6 +80,8 @@ const news = defineCollection({
     datetime: z.string().regex(/^\d{4}(-\d{2}(-\d{2})?)?$/),
     /** Plain text; [label](url) becomes a link. */
     text: z.string(),
+    /** Display position, newest first (1 = top). */
+    order: z.number().int().positive(),
   }),
 });
 
@@ -130,8 +134,9 @@ const projects = defineCollection({
       page: z
         .object({
           description: z.string(),
-          /** Short labels for the full title, shown under the project name. */
           affiliation: z.string(),
+          /** Extra links beside Paper and arXiv, e.g. an earlier project site. */
+          links: z.array(link).default([]),
           experiments: z.array(media(ctx)).min(1),
           results: z
             .array(z.object({ value: z.string(), label: z.string() }))

@@ -1,0 +1,40 @@
+---
+import ActionLink from './ActionLink.astro';
+import Authors from './Authors.astro';
+import MediaFrame from './MediaFrame.astro';
+import { keepCompounds, projectLink, type Project, type Publication } from '../lib/site';
+
+interface Props {
+  project: Project;
+  publication: Publication;
+  me: string;
+  reverse?: boolean;
+}
+
+const { project, publication, me, reverse = false } = Astro.props;
+const link = projectLink(project);
+const paper = publication.data.links.find((l) => l.label === 'arXiv' || l.label === 'Paper');
+const titleId = `feature-${project.id}`;
+---
+
+<article class:list={['grid', 'feature', reverse && 'feature--reverse']} aria-labelledby={titleId}>
+  <MediaFrame
+    class="feature__media"
+    media={project.data.media}
+    sizes="(min-width: 1288px) 816px, (min-width: 1024px) 64vw, calc(100vw - 2 * var(--gutter))"
+  />
+  <div class="feature__body">
+    <div class="feature__head">
+      <p class="kicker mono">{publication.data.badge}</p>
+      <h3 class="feature__title" id={titleId}><a href={link.href}>{project.data.title}</a></h3>
+    </div>
+    <div class="feature__text">
+      <p class="feature__summary" set:html={keepCompounds(project.data.summary)} />
+      <Authors authors={publication.data.authors} me={me} />
+      <ul class="actions">
+        <li><ActionLink href={link.href}>Project page</ActionLink></li>
+        {paper && <li><ActionLink href={paper.url}>Paper</ActionLink></li>}
+      </ul>
+    </div>
+  </div>
+</article>

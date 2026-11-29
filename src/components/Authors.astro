@@ -1,0 +1,16 @@
+---
+interface Props {
+  authors: string[];
+  me: string;
+}
+const { authors, me } = Astro.props;
+---
+
+<p class="authors">
+  {authors.map((name, i) => (
+    <>
+      {name === me ? <span class="me">{name}</span> : name}
+      {i < authors.length - 1 && ', '}
+    </>
+  ))}
+</p>

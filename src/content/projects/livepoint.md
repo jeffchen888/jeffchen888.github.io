@@ -12,6 +12,7 @@ media:
   width: 512
   height: 512
   ratio: 16/10
+  ratioCompact: 1/1
   alt: >-
     Simulation: two robots pass one after the other through a narrow gap in a
     wall of obstacles without colliding.
@@ -24,6 +25,8 @@ page:
     navigation in cluttered environments, using control barrier functions
     built directly from point clouds.
   affiliation: University of Virginia
+  links:
+    - { label: Original project site, url: "https://livepoint-uva.github.io/" }
   experiments:
     - kind: video
       src: /media/livepoint/doorway.mp4

@@ -1,13 +1,121 @@
 ---
+import { getCollection } from 'astro:content';
+import { getImage, Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ActionLink from '../components/ActionLink.astro';
+import ExperienceList from '../components/ExperienceList.astro';
+import Feature from '../components/Feature.astro';
+import ProfileLinks from '../components/ProfileLinks.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import SplitSection from '../components/SplitSection.astro';
+import { getFeatured, getProfile, getSelectedPublications, inlineLinks, keepCompounds } from '../lib/site';
+import portrait from '../assets/profile.jpg';
+
+const p = await getProfile();
+const featured = await getFeatured();
+const selected = await getSelectedPublications();
+const news = (await getCollection('news')).sort((a, b) => a.data.order - b.data.order);
+const portraitJpg = await getImage({ src: portrait, width: 800, format: 'jpg' });
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: p.name,
+  url: Astro.site?.href,
+  image: new URL(portraitJpg.src, Astro.site).href,
+  jobTitle: p.role,
+  affiliation: { '@type': 'CollegeOrUniversity', name: p.affiliation },
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'Columbia University' },
+    { '@type': 'CollegeOrUniversity', name: 'Washington University in St. Louis' },
+  ],
+  knowsAbout: p.interests,
+  sameAs: [p.scholar, p.github, p.linkedin],
+};
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Jeffrey Chen</title>
-  </head>
-  <body>
-    <p>Jeffrey Chen</p>
-  </body>
-</html>
+
+<BaseLayout description={p.description} type="profile" jsonLd={jsonLd}>
+  <section class="wrap hero" aria-labelledby="name">
+    <div class="grid">
+      <div class="hero__text">
+        <h1 class="hero__name" id="name">{p.name}</h1>
+        <p class="hero__thesis" set:html={keepCompounds(p.thesis, { noWidow: true })} />
+        <p class="hero__role">
+          {p.role} at the {p.affiliation}, advised by <a href={p.advisor.url}>{p.advisor.label}</a> in the{' '}
+          <a href={p.lab.url}>{p.lab.label}</a>.
+        </p>
+        <p class="hero__intro">{p.intro}</p>
+        <ul class="interests mono" aria-label="Research interests">
+          {p.interests.map((i) => <li>{i}</li>)}
+        </ul>
+        <ProfileLinks />
+      </div>
+      <figure class="hero__photo">
+        <Picture
+          src={portrait}
+          alt={`Portrait of ${p.name}`}
+          formats={['avif']}
+          fallbackFormat="webp"
+          widths={[240, 400, 640, 800]}
+          sizes="(min-width: 1288px) 386px, (min-width: 768px) 30vw, 120px"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap section" id="research" aria-labelledby="research-title">
+    <div class="section__rule section__head--wide">
+      <h2 class="section__title" id="research-title">Featured Research</h2>
+    </div>
+    {
+      featured.map(({ project, publication }, i) => (
+        <Feature project={project} publication={publication} me={p.name} reverse={i % 2 === 1} />
+      ))
+    }
+  </section>
+
+  <SplitSection title="Research Perspective" id="perspective">
+    <ol class="questions">
+      {
+        p.perspective.map((q, i) => (
+          <li>
+            <span class="num mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <p set:html={keepCompounds(q, { noWidow: true })} />
+          </li>
+        ))
+      }
+    </ol>
+  </SplitSection>
+
+  <SplitSection title="Recent Updates" id="updates">
+    <ul class="updates">
+      {
+        news.map(({ data }) => (
+          <li>
+            <time class="mono" datetime={data.datetime}>{data.date}</time>
+            <p set:html={inlineLinks(data.text)} />
+          </li>
+        ))
+      }
+    </ul>
+  </SplitSection>
+
+  <SplitSection title="Selected Publications" id="publications">
+    <ActionLink slot="aside" href="/publications/" class="aside-link">All publications</ActionLink>
+    <ol class="pubs">
+      {selected.map((pub) => <PublicationItem pub={pub} me={p.name} />)}
+    </ol>
+  </SplitSection>
+
+  <SplitSection title="Research Experience" id="experience">
+    <div class="xp-group">
+      <ExperienceList kind="research" />
+    </div>
+    <div class="xp-group">
+      <h3 class="xp-label mono">Education</h3>
+      <ExperienceList kind="education" />
+    </div>
+  </SplitSection>
+</BaseLayout>

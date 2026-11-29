@@ -1,0 +1,37 @@
+---
+import Authors from './Authors.astro';
+import BibTeX from './BibTeX.astro';
+import { getEntry } from 'astro:content';
+import { keepCompounds, projectLink, type Publication } from '../lib/site';
+
+interface Props {
+  pub: Publication;
+  me: string;
+  /** `full` adds the venue line and BibTeX. */
+  variant?: 'compact' | 'full';
+}
+
+const { pub, me, variant = 'compact' } = Astro.props;
+const { data } = pub;
+const project = data.project ? await getEntry(data.project) : undefined;
+const projectHref = project ? projectLink(project) : undefined;
+
+const links = [
+  ...(projectHref ? [{ label: 'Project', url: projectHref.href }] : []),
+  ...data.links,
+];
+const titleHref = projectHref?.href ?? data.links[0]?.url;
+---
+
+<li class="pub">
+  <p class="pub__venue mono">{data.badge}</p>
+  <h3 class="pub__title">
+    {titleHref ? <a href={titleHref} set:html={keepCompounds(data.title)} /> : <Fragment set:html={keepCompounds(data.title)} />}
+  </h3>
+  <Authors authors={data.authors} me={me} />
+  {variant === 'full' && <p class="pub__cite">{data.venue}, {data.year}</p>}
+  <div class="pub__links">
+    {links.map((l) => <a href={l.url}>{l.label}</a>)}
+    {variant === 'full' && <BibTeX bibtex={data.bibtex} />}
+  </div>
+</li>
