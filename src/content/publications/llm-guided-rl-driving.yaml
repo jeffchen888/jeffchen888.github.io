@@ -1,0 +1,19 @@
+title: "Are LLMs The Way Forward? A Case Study on LLM-Guided Reinforcement Learning for Decentralized Autonomous Driving"
+authors: [Timur Anvar, Jeffrey Chen, Yuyan Wang, Rohan Chandra]
+year: 2026
+order: 3
+badge: ICRA 2026
+venue: IEEE International Conference on Robotics and Automation (ICRA), pp. 2203–2210
+selected: 4
+links:
+  - { label: Paper, url: "https://doi.org/10.1109/ICRA57385.2026.11696865" }
+  - { label: arXiv, url: "https://arxiv.org/abs/2511.12751" }
+bibtex: |-
+  @inproceedings{anvar2026llms,
+    title     = {Are {LLMs} The Way Forward? A Case Study on {LLM}-Guided Reinforcement Learning for Decentralized Autonomous Driving},
+    author    = {Anvar, Timur and Chen, Jeffrey and Wang, Yuyan and Chandra, Rohan},
+    booktitle = {2026 IEEE International Conference on Robotics and Automation (ICRA)},
+    pages     = {2203--2210},
+    year      = {2026},
+    doi       = {10.1109/ICRA57385.2026.11696865}
+  }

@@ -1,0 +1,17 @@
+title: "HumAIN: Human-Aware Implicit Social Robot Navigation"
+authors: [Daeun Song, Nhat Le, Jeffrey Chen, Mohammad Nazeri, Amirreza Payandeh, Rohan Chandra, Reuth Mirsky, Ross Mead, Ling Xiao, Xuesu Xiao]
+year: 2026
+order: 2
+badge: IROS 2026
+venue: IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+selected: 3
+links:
+  - { label: arXiv, url: "https://arxiv.org/abs/2607.07357" }
+  - { label: PDF, url: "https://arxiv.org/pdf/2607.07357" }
+bibtex: |-
+  @inproceedings{song2026humain,
+    title     = {{HumAIN}: Human-Aware Implicit Social Robot Navigation},
+    author    = {Song, Daeun and Le, Nhat and Chen, Jeffrey and Nazeri, Mohammad and Payandeh, Amirreza and Chandra, Rohan and Mirsky, Reuth and Mead, Ross and Xiao, Ling and Xiao, Xuesu},
+    booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+    year      = {2026}
+  }

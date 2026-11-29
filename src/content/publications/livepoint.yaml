@@ -1,0 +1,37 @@
+title: "LIVEPOINT: Fully Decentralized, Safe, Deadlock-Free Multi-Robot Control in Cluttered Environments with High-Dimensional Inputs"
+authors: [Jeffrey Chen, Rohan Chandra]
+year: 2025
+order: 1
+badge: arXiv 2025
+venue: arXiv preprint arXiv:2503.13098
+project: livepoint
+selected: 1
+links:
+  - { label: arXiv, url: "https://arxiv.org/abs/2503.13098" }
+  - { label: PDF, url: "https://arxiv.org/pdf/2503.13098" }
+abstract: >-
+  Fully decentralized, safe, and deadlock-free multi-robot navigation in
+  dynamic, cluttered environments is a critical challenge in robotics. Current
+  methods require exact state measurements in order to enforce safety and
+  liveness e.g. via control barrier functions (CBFs), which is challenging to
+  achieve directly from onboard sensors like lidars and cameras. This work
+  introduces LIVEPOINT, a decentralized control framework that synthesizes
+  universal CBFs over point clouds to enable safe, deadlock-free real-time
+  multi-robot navigation in dynamic, cluttered environments. Further, LIVEPOINT
+  ensures minimally invasive deadlock avoidance behavior by dynamically
+  adjusting agents' speeds based on a novel symmetric interaction metric. We
+  validate our approach in simulation experiments across highly constrained
+  multi-robot scenarios like doorways and intersections. Results demonstrate
+  that LIVEPOINT achieves zero collisions or deadlocks and a 100% success rate
+  in challenging settings compared to optimization-based baselines such as MPC
+  and ORCA and neural methods such as MPNet, which fail in such environments.
+  Despite prioritizing safety and liveness, LIVEPOINT is 35% smoother than
+  baselines in the doorway environment, and maintains agility in constrained
+  environments while still being safe and deadlock-free.
+bibtex: |-
+  @article{chen2025livepoint,
+    title   = {{LIVEPOINT}: Fully Decentralized, Safe, Deadlock-Free Multi-Robot Control in Cluttered Environments with High-Dimensional Inputs},
+    author  = {Chen, Jeffrey and Chandra, Rohan},
+    journal = {arXiv preprint arXiv:2503.13098},
+    year    = {2025}
+  }

@@ -1,0 +1,19 @@
+title: "Stereo4DWalker: Learning 4D-aware Embodied Urban Navigation from Internet Stereo Videos"
+authors: [Wentao Zhou, Xuweiyi Chen, Vignesh Rajagopal, Jeffrey Chen, Rohan Chandra, Zezhou Cheng]
+year: 2026
+order: 1
+badge: IROS 2026
+venue: IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+project: stereo4dwalker
+selected: 2
+links:
+  - { label: arXiv, url: "https://arxiv.org/abs/2512.10956" }
+  - { label: Code, url: "https://github.com/UVA-Computer-Vision-Lab/stereo-walker" }
+  - { label: Dataset, url: "https://huggingface.co/datasets/uva-cv-lab/StereoWalker" }
+bibtex: |-
+  @inproceedings{zhou2026stereo4dwalker,
+    title     = {{Stereo4DWalker}: Learning {4D}-aware Embodied Urban Navigation from Internet Stereo Videos},
+    author    = {Zhou, Wentao and Chen, Xuweiyi and Rajagopal, Vignesh and Chen, Jeffrey and Chandra, Rohan and Cheng, Zezhou},
+    booktitle = {IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+    year      = {2026}
+  }

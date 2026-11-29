@@ -1,0 +1,15 @@
+title: "Semantically Adaptive Control Barrier Functions with Vision-Language Models for Real-Time Robot Navigation"
+authors: [Jeffrey Chen, Rohan Chandra]
+year: 2026
+order: 4
+badge: arXiv 2026
+venue: arXiv preprint arXiv:2603.21142
+links:
+  - { label: arXiv, url: "https://arxiv.org/abs/2603.21142" }
+bibtex: |-
+  @article{chen2026semantically,
+    title   = {Semantically Adaptive Control Barrier Functions with Vision-Language Models for Real-Time Robot Navigation},
+    author  = {Chen, Jeffrey and Chandra, Rohan},
+    journal = {arXiv preprint arXiv:2603.21142},
+    year    = {2026}
+  }

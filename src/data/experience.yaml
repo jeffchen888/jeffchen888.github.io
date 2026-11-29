@@ -1,0 +1,37 @@
+- id: nasa-ames
+  kind: research
+  order: 1
+  org: NASA Ames Research Center
+  role: Lunar Rover Autonomy
+  dates: Summer 2026
+- id: cral
+  kind: research
+  order: 2
+  org: Chandra Robot Autonomy Lab, University of Virginia
+  role: Ph.D. Research
+  dates: Aug 2023–Present
+- id: mitre
+  kind: research
+  order: 3
+  org: MITRE
+  role: Artificial Intelligence Engineer
+  dates: Jan 2021–Aug 2023
+
+- id: uva
+  kind: education
+  order: 1
+  org: University of Virginia
+  role: Ph.D., Computer Science
+  dates: 2023–Present
+- id: columbia
+  kind: education
+  order: 2
+  org: Columbia University
+  role: M.S., Applied Mathematics
+  dates: "2020"
+- id: washu
+  kind: education
+  order: 3
+  org: Washington University in St. Louis
+  role: B.A., Mathematics
+  dates: "2018"

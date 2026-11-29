@@ -1,0 +1,47 @@
+jeffrey:
+  name: Jeffrey Chen
+  thesis: Safe, adaptive, and context-aware robot navigation.
+  role: Ph.D. student in Computer Science
+  affiliation: University of Virginia
+  advisor:
+    label: Rohan Chandra
+    url: https://cral-uva.github.io/people/rohan_chandra/index.html
+  lab:
+    label: Chandra Robot Autonomy Lab
+    short: CRAL
+    url: https://cral-uva.github.io/
+  intro: >-
+    My research combines learning and control for safe, adaptive robot
+    navigation across multi-robot systems, visual navigation, and autonomous
+    decision-making. I develop methods that adapt to what robots perceive
+    without giving up explicit safety guarantees.
+  bio:
+    - >-
+      I'm a Ph.D. student in Computer Science at the University of Virginia,
+      advised by Rohan Chandra in the Chandra Robot Autonomy Lab. My research
+      focuses on safe, adaptive, and context-aware robot navigation, combining
+      learning and control for multi-robot systems, visual navigation, and
+      autonomous decision-making.
+    - >-
+      Before my Ph.D., I was an AI engineer at MITRE. I have also worked on
+      lunar rover autonomy at NASA Ames Research Center. I hold an M.S. in
+      Applied Mathematics from Columbia University and a B.A. in Mathematics
+      from Washington University in St. Louis.
+  interests:
+    - Robot Navigation
+    - Multi-Robot Systems
+    - Safe Control
+    - Robot Learning
+  perspective:
+    - How can robots adapt their behavior without giving up explicit safety guarantees?
+    - How can multiple robots coordinate safely from local, high-dimensional observations?
+    - How can learned models provide context for planning and control without replacing the structure we know must be preserved?
+  location: Charlottesville, Virginia
+  email: fyy2ws@virginia.edu
+  cv: /files/Jeffrey%20Chen%20CV.pdf
+  scholar: https://scholar.google.com/citations?user=w2nikmMAAAAJ&hl=en
+  github: https://github.com/jeffchen888
+  linkedin: https://www.linkedin.com/in/jeffrey-y-chen/
+  description: >-
+    Jeffrey Chen is a Ph.D. student in Computer Science at the University of
+    Virginia working on safe, adaptive, and context-aware robot navigation.
