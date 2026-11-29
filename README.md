@@ -6,7 +6,9 @@ Built with [Astro](https://astro.build) as a fully static site and deployed to G
 
 ## Develop
 
-Requires Node.js 22.23.4 or newer.
+Requires Node.js 22.23.4 or newer, which is Astro 7.4's minimum and is also set in `package.json` `engines`. `.nvmrc` pins **22.23.5**, the version the site is built and verified with locally and in CI. Run `nvm use` to switch to it, and keep it in sync with `node-version` in the deploy workflow.
+
+The system Node on cral01 is currently 22.23.2, which is slightly too old, so Astro refuses to run. Use 22.23.5 instead, from nvm or from the official nodejs.org tarball with its `bin/` first on `PATH`.
 
 ```sh
 npm ci

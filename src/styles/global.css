@@ -1105,6 +1105,15 @@ a:hover {
   line-height: 1.5;
 }
 
+/* On desktop, let each label use its column's width and balance its lines, so
+   the three descriptions end at the same height. */
+@media (min-width: 1024px) {
+  .results__label {
+    max-width: 20em;
+    text-wrap: balance;
+  }
+}
+
 .figures {
   display: grid;
   row-gap: var(--space-xl);

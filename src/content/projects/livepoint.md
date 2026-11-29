@@ -89,10 +89,10 @@ page:
   ogImage: /og/livepoint.png
 ---
 
-Multi-robot safety methods usually assume each robot knows the exact state of
-everything around it. Real robots perceive the world through lidar and depth
-cameras instead. LIVEPOINT builds control barrier functions directly from those
-point clouds, so every robot stays safe using only its own sensors, with no
-central coordinator. When robots converge on the same narrow passage, a
-symmetric interaction metric adjusts their speeds just enough to prevent
-deadlock.
+Many multi-robot safety methods assume that each robot knows the exact state of
+the agents and obstacles around it. Real robots instead perceive the world
+through sensors such as LiDAR and depth cameras. LIVEPOINT constructs control
+barrier functions directly from those point clouds, allowing each robot to
+navigate safely using only its local observations and without a central
+coordinator. When robots converge on the same narrow passage, a symmetric
+interaction metric modulates their speeds to prevent deadlock.
