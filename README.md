@@ -41,7 +41,7 @@ npm run check    # type and template diagnostics
 
 **Replace research media.** Media frames keep a fixed aspect ratio (`ratio`, plus an optional `ratioCompact` for phones), so a better video or figure can replace `src` (and `poster`, `width`, `height` for video) without layout changes. Videos should be H.264 MP4 with `+faststart`; take the poster from a representative frame.
 
-**Replace the CV.** Overwrite `public/files/Jeffrey Chen CV.pdf`; keep the file name so existing links keep working. The current file is a temporary placeholder.
+**Replace the CV.** Overwrite `public/files/Jeffrey Chen CV.pdf`; keep the file name so existing links keep working.
 
 ## Deploy
 
